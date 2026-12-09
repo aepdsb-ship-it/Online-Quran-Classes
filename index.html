@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover online Quran classes with AlQuranPro. Explore Quran reading, Tajweed, Hifz, Arabic learning and personalized lessons for children and adults.">
+<title>AlQuranPro – Online Quran Learning for Everyone</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #071c18;
+  --bg2: #0b2921;
+  --green: #087b55;
+  --mint: #52d6a0;
+  --gold: #e8c77a;
+  --white: #f5f8f3;
+  --muted: #b7c9bf;
+  --glass: rgba(255,255,255,.065);
+  --border: rgba(255,255,255,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(8,123,85,.2), transparent 35%),
+    radial-gradient(ellipse at 90% 50%, rgba(232,199,122,.08), transparent 35%),
+    linear-gradient(140deg, #061713, #0b2921 55%, #071c18);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: #071c18;
+}
+
+/* Reading progress */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background: linear-gradient(90deg, var(--mint), var(--gold));
+  z-index: 9999;
+  box-shadow: 0 0 15px var(--mint);
+}
+
+/* Background decoration */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(35,190,125,.08);
+  filter: blur(80px);
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+.orb:nth-child(1) {
+  top: 10%;
+  left: -100px;
+}
+
+.orb:nth-child(2) {
+  right: -100px;
+  top: 55%;
+  background: rgba(232,199,122,.08);
+  animation-delay: -5s;
+}
+
+.orb:nth-child(3) {
+  bottom: -150px;
+  left: 40%;
+  background: rgba(42,145,111,.12);
+  animation-delay: -8s;
+}
+
+@keyframes floatOrb {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(60px,-50px) scale(1.25); }
+}
+
+/* Floating stars */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  color: var(--gold);
+  opacity: .35;
+  animation: starFloat 7s ease-in-out infinite;
+}
+
+.star:nth-child(1) { top: 15%; left: 8%; }
+.star:nth-child(2) { top: 35%; right: 10%; animation-delay: 2s; }
+.star:nth-child(3) { top: 70%; left: 12%; animation-delay: 3s; }
+.star:nth-child(4) { top: 85%; right: 15%; animation-delay: 1s; }
+
+@keyframes starFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); opacity: .2; }
+  50% { transform: translateY(-25px) rotate(35deg); opacity: .7; }
+}
+
+/* Main layout */
+
+.container {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+
+/* Header */
+
+.top-header {
+  padding: 35px 0 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 49px;
+  height: 49px;
+  border: 1px solid rgba(232,199,122,.5);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 27px;
+  background: var(--glass);
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.brand-sub {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Hero */
+
+.hero {
+  padding: 65px 0 75px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid rgba(232,199,122,.35);
+  border-radius: 50px;
+  color: var(--gold);
+  background: rgba(232,199,122,.06);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 69px);
+  line-height: 1.2;
+  max-width: 950px;
+  margin: auto;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 23px auto 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 850px;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 25px;
+  margin-top: 45px;
+  border: 1px solid var(--border);
+  box-shadow: 0 25px 80px rgba(0,0,0,.35);
+  animation: heroAppear 1.2s ease both;
+}
+
+@keyframes heroAppear {
+  from { opacity: 0; transform: translateY(35px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Article card */
+
+.article {
+  background: rgba(255,255,255,.045);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 55px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.2);
+  margin-bottom: 80px;
+}
+
+.article p {
+  color: #c7d6cd;
+  font-size: 15px;
+  margin: 17px 0 25px;
+  line-height: 2;
+}
+
+.article a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(232,199,122,.5);
+  transition: .3s;
+}
+
+.article a:hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.35;
+  color: var(--gold);
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+.section-heading::before {
+  content: "✦";
+  color: var(--mint);
+  font-size: 17px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* Image sections */
+
+.article-image {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 19px;
+  margin: 20px 0 27px;
+  border: 1px solid var(--border);
+  transition: transform .7s ease, filter .7s ease;
+  filter: brightness(.88);
+}
+
+.image-wrap {
+  overflow: hidden;
+  border-radius: 19px;
+  margin: 25px 0;
+}
+
+.image-wrap:hover .article-image {
+  transform: scale(1.045);
+  filter: brightness(1);
+}
+
+/* Feature cards */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.feature {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  transition: .4s;
+}
+
+.feature:hover {
+  transform: translateY(-7px);
+  background: rgba(82,214,160,.09);
+  border-color: rgba(82,214,160,.4);
+}
+
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+
+.feature h3 {
+  color: var(--white);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.feature p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Quote */
+
+.quote {
+  margin: 40px 0;
+  padding: 30px;
+  border-left: 3px solid var(--gold);
+  background: rgba(232,199,122,.06);
+  border-radius: 0 17px 17px 0;
+}
+
+.quote p {
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  color: var(--gold);
+  margin: 0;
+}
+
+/* CTA */
+
+.cta {
+  text-align: center;
+  padding: 55px 30px;
+  background: linear-gradient(135deg, rgba(8,123,85,.28), rgba(232,199,122,.09));
+  border: 1px solid rgba(232,199,122,.25);
+  border-radius: 25px;
+  margin-top: 45px;
+}
+
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.cta p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: 50px;
+  color: #071c18 !important;
+  background: linear-gradient(120deg, var(--gold), #f5e2a9);
+  font-weight: 800;
+  border: none !important;
+  transition: .3s;
+}
+
+.cta-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(232,199,122,.25);
+}
+
+/* Reveal animations */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  padding: 30px 15px 45px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer span {
+  color: var(--gold);
+}
+
+/* Responsive */
+
+@media(max-width:700px) {
+  .hero {
+    padding: 45px 0;
+  }
+
+  .hero-image {
+    height: 250px;
+    border-radius: 18px;
+  }
+
+  .article {
+    padding: 25px 19px;
+    border-radius: 20px;
+  }
+
+  .article p {
+    font-size: 14px;
+  }
+
+  .article-image {
+    height: 220px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .cta h2 {
+    font-size: 27px;
+  }
+
+  .brand-name {
+    font-size: 20px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="ambient">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+</div>
+
+<div class="stars">
+  <span class="star">✦</span>
+  <span class="star">✧</span>
+  <span class="star">✦</span>
+  <span class="star">✧</span>
+</div>
+
+<header class="top-header container">
+  <div class="brand">
+    <div class="brand-icon">☾</div>
+    <div>
+      <div class="brand-name">AlQuranPro</div>
+      <div class="brand-sub">Learn · Recite · Understand</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="eyebrow">Your Journey With The Holy Quran</div>
+
+  <h1>
+    Discover Convenient and
+    <span>Personalized Quran Learning</span>
+  </h1>
+
+  <p>
+    Explore online Quran education for children and adults.
+    Learn Quran reading, Tajweed, memorization, and Arabic
+    with personalized guidance from home.
+  </p>
+
+  <img
+    class="hero-image"
+    src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1500&q=85"
+    alt="Holy Quran open on a traditional wooden reading stand"
+  >
+</section>
+
+<main class="container">
+<article class="article">
+
+  <p class="reveal">
+    Learning the Holy Quran is a meaningful journey that brings
+    spiritual growth, knowledge, and a deeper understanding of
+    Islam. In today's busy world, finding enough time to attend
+    traditional Quran classes can be challenging for children
+    and adults. Online learning has made Quran education more
+    accessible, allowing Muslim families to connect with
+    experienced teachers from the comfort of their homes.
+  </p>
+
+  <p class="reveal">
+    <a href="https://alquranpro.com/">
+      Online Quran Classes
+    </a>
+    provides online Quran learning programs designed to support
+    students at different levels, from complete beginners to
+    advanced learners. These programs help families explore
+    convenient ways to make Quran education part of their daily
+    routines.
+  </p>
+
+  <div class="image-wrap reveal">
+    <img
+      class="article-image"
+      src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=85"
+      alt="Beautiful Islamic mosque architecture and peaceful atmosphere"
+      loading="lazy"
+    >
+  </div>
+
+  <h2 class="section-heading reveal">
+    Quran Classes for Children and Adults
+  </h2>
+
+  <p class="reveal">
+    Every student has different learning requirements. Children
+    who are beginning their Quran journey need a strong
+    foundation in Arabic letters and pronunciation, while adults
+    may want to improve their existing reading abilities or
+    learn Tajweed.
+  </p>
+
+  <p class="reveal">
+    AlQuranPro offers learning opportunities for children,
+    teenagers, adults, and women. Beginners can start with
+    Noorani Qaida, which introduces Arabic letters, sounds,
+    and basic reading rules. These foundational skills help
+    students develop confidence before progressing to Quran
+    reading.
+  </p>
+
+  <div class="features reveal">
+    <div class="feature">
+      <div class="feature-icon">۞</div>
+      <h3>Beginner Quran Learning</h3>
+      <p>Build a foundation through Arabic letters, pronunciation, and Noorani Qaida.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✧</div>
+      <h3>Personalized Classes</h3>
+      <p>Receive individual attention and guidance according to your learning level.</p>
+    </div>
+  </div>
+
+  <h2 class="section-heading reveal">
+    Improve Quran Recitation Through Tajweed
+  </h2>
+
+  <p class="reveal">
+    Correct Quran recitation requires attention to pronunciation,
+    articulation points, and Tajweed rules. Learning these
+    principles helps students recite Quranic verses more
+    accurately and confidently.
+  </p>
+
+  <div class="image-wrap reveal">
+    <img
+      class="article-image"
+      src="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=85"
+      alt="Islamic learning environment with traditional religious books"
+      loading="lazy"
+    >
+  </div>
+
+  <p class="reveal">
+    Through its Quran with Tajweed program, AlQuranPro provides
+    students with opportunities to develop their recitation
+    skills under teacher guidance. Lessons can focus on
+    improving pronunciation, understanding essential Tajweed
+    principles, and practising verses regularly.
+  </p>
+
+  <p class="reveal">
+    Students who already have a good understanding of Quran
+    reading can explore more advanced learning opportunities
+    instead of repeating beginner-level material.
+  </p>
+
+  <h2 class="section-heading reveal">
+    Quran Memorization and Understanding
+  </h2>
+
+  <p class="reveal">
+    Memorizing the Holy Quran is an important goal for many
+    Muslim families. However, successful memorization requires
+    consistency, repetition, revision, and appropriate guidance.
+  </p>
+
+  <div class="quote reveal">
+    <p>
+      "A consistent learning routine can make every step
+      of Quran memorization more meaningful."
+    </p>
+  </div>
+
+  <p class="reveal">
+    AlQuranPro offers Quran memorization classes designed to
+    help students work towards their Hifz goals through
+    structured learning and regular revision. Students can
+    also explore Quran translation lessons in English to
+    develop a better understanding of the meanings of
+    Quranic verses.
+  </p>
+
+  <div class="features reveal">
+    <div class="feature">
+      <div class="feature-icon">۞</div>
+      <h3>Quran Memorization</h3>
+      <p>Work towards Hifz goals through regular practice and revision.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">ع</div>
+      <h3>Arabic Language</h3>
+      <p>Explore Arabic reading, writing, and language learning opportunities.</p>
+    </div>
+  </div>
+
+  <h2 class="section-heading reveal">
+    Flexible Online Learning from Home
+  </h2>
+
+  <div class="image-wrap reveal">
+    <img
+      class="article-image"
+      src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
+      alt="Student using a laptop for online Quran education"
+      loading="lazy"
+    >
+  </div>
+
+  <p class="reveal">
+    One major advantage of online Quran education is
+    convenience. Students do not need to travel to a physical
+    academy or adjust their entire daily routine around
+    classroom attendance.
+  </p>
+
+  <p class="reveal">
+    AlQuranPro serves families across different US states,
+    including New York, California, Texas, Florida, Virginia,
+    and other locations. Students can discuss available class
+    timings based on their schedules and teacher availability.
+  </p>
+
+  <p class="reveal">
+    The academy also offers English, Arabic, and Urdu
+    communication support, depending on the availability
+    of teachers.
+  </p>
+
+  <h2 class="section-heading reveal">
+    Why Choose AlQuranPro?
+  </h2>
+
+  <p class="reveal">
+    Choosing the right Quran academy involves considering
+    teaching experience, course variety, learning methods,
+    and student support. AlQuranPro is guided by Hafiz Umair
+    Hameed and offers several learning options for individuals
+    and families.
+  </p>
+
+  <p class="reveal">
+    Its one-on-one teaching approach, male and female teacher
+    options, beginner-friendly courses, and flexible scheduling
+    make it easier for students to explore Quran education
+    according to their individual needs.
+  </p>
+
+  <p class="reveal">
+    Families can also book a free trial class to understand
+    the teaching approach before making an enrolment decision.
+  </p>
+
+  <h2 class="section-heading reveal">
+    Begin Your Quran Learning Journey
+  </h2>
+
+  <p class="reveal">
+    Developing a consistent relationship with the Holy Quran
+    is a lifelong opportunity for spiritual and personal
+    growth. Whether you want your child to learn Arabic
+    letters, improve your own recitation, study Tajweed,
+    or begin memorizing the Quran, choosing an appropriate
+    learning program is an important first step.
+  </p>
+
+  <p class="reveal">
+    With personalized online lessons and different courses
+    for various learning levels, AlQuranPro provides a
+    convenient way to explore Quran education from home.
+    Visit the academy to discover available courses, meet
+    the teachers, and book a free trial class.
+  </p>
+
+  <div class="cta reveal">
+    <h2>Start Learning the Holy Quran</h2>
+    <p>
+      Take the first step towards improving your Quran
+      recitation, understanding, and memorization with
+      personalized online learning.
+    </p>
+    <a
+      href="https://alquranpro.com/"
+      target="_blank"
+      rel="noopener"
+      class="cta-button"
+    >
+      Visit AlQuranPro →
+    </a>
+  </div>
+
+</article>
+</main>
+
+<footer class="footer">
+  <p>Discover the beauty of Quran learning with <span>AlQuranPro</span>.</p>
+  <p>Visit: https://alquranpro.com/</p>
+</footer>
+
+<script>
+/* Reading progress bar */
+
+const progress = document.getElementById("progress");
+
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const scrollHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percentage = scrollHeight > 0
+    ? (scrollTop / scrollHeight) * 100
+    : 0;
+
+  progress.style.width = percentage + "%";
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+
+/* Scroll reveal animation */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  revealElements.forEach(element => observer.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
+
+/* Image parallax effect */
+
+const images = document.querySelectorAll(".article-image, .hero-image");
+
+let ticking = false;
+
+function updateParallax() {
+  images.forEach(img => {
+    const rect = img.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      const distance = (rect.top - window.innerHeight / 2) * -0.025;
+      img.style.transform = `translateY(${distance}px)`;
+    }
+  });
+
+  ticking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!ticking) {
+    window.requestAnimationFrame(updateParallax);
+    ticking = true;
+  }
+}, { passive: true });
+
+/* Smooth anchor navigation */
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", event => {
+    const target = document.querySelector(link.getAttribute("href"));
+
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
